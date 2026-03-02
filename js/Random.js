@@ -1,0 +1,20 @@
+var intervalId = null;
+var isRunning = false;
+
+function generateRandomNumber() {
+    if (!isRunning) {
+        intervalId = setInterval(() => {
+        for (let i = 1; i <= 5; i++) {
+            var random = Math.floor(Math.random() * 100) + 1;
+            document.getElementById("n"+i).innerHTML = random;
+        }
+        }, 130);
+
+        document.getElementById("btn").innerHTML = "Stop";
+        isRunning = true;
+    } else {
+        clearInterval(intervalId);
+        document.getElementById("btn").innerHTML = "Start";
+        isRunning = false;
+    }
+}
